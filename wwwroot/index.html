@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deployments · api.walters.nu</title>
+<link rel="stylesheet" href="/style.css">
+<header><strong><b>&lt;/&gt;</b> api.walters.nu</strong><a href="#docs">API docs ↗</a></header>
+<main>
+<section>
+<small>REST API &nbsp; / &nbsp; V1</small>
+<h1><span>api.</span>walters.nu</h1>
+<div id="counts" aria-live="polite">Loading deployments…</div>
+</section>
+<nav><h2>Deployments</h2><button id="add">＋ New deploy</button></nav>
+<article>
+<div class="row heading"><small>Name</small><small>ID</small><small>Status</small></div>
+<div id="list"></div>
+</article>
+<p id="error" role="alert"></p>
+</main>
+<dialog id="editor">
+<form>
+<h2>New deploy</h2>
+<label>Name<input required maxlength="100" name="service" autofocus></label>
+<label>Status<select name="status"><option>undeployed</option><option>deployed</option></select></label>
+<footer><button type="button" class="quiet">Cancel</button><button>Save</button></footer>
+</form>
+</dialog>
+<dialog id="docs">
+<button class="quiet close" aria-label="Close">✕</button>
+<small>API REFERENCE</small><h2>Deploy</h2>
+<p>All operations are public. Changes affect status records only. Send JSON with Content-Type application/json.</p>
+<pre>GET     /deploy       200 list
+GET     /deploy/{id}  200 record
+POST    /deploy       201 record
+PUT     /deploy/{id}  200 record
+DELETE  /deploy/{id}  204 empty</pre>
+<p>POST and PUT require both fields. Names are trimmed to remove surrounding whitespace and must be 1–100 characters. Status is deployed or undeployed.</p>
+<pre>{"name":"web","status":"deployed"}</pre>
+<p>Records also include a server-generated UUID in <code>id</code>. Invalid input returns 400. Missing IDs return 404.</p>
+<a href="/openapi/v1.json">OpenAPI JSON ↗</a>
+</dialog>
+<script src="/app.js"></script></html>
